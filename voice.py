@@ -3,6 +3,14 @@ import time
 import speech_recognition as sr
 import pyttsx3
 
+# Check if PyAudio is available (it won't be on cloud deployments)
+PYAUDIO_AVAILABLE = False
+try:
+    import pyaudio
+    PYAUDIO_AVAILABLE = True
+except ImportError:
+    pass
+
 class VoiceEngine:
     def __init__(self, on_command):
         self.on_command = on_command
@@ -35,6 +43,9 @@ class VoiceEngine:
     def start(self):
         if self.running:
             return
+        if not PYAUDIO_AVAILABLE:
+            self.on_command("[VOICE_ERROR] Voice input unavailable: PyAudio not installed. This is expected on cloud deployments.")
+            return
         self._stop.clear()
         self._thread = threading.Thread(target=self._listen_loop, daemon=True)
         self._thread.start()
@@ -45,6 +56,7 @@ class VoiceEngine:
     def _listen_loop(self):
         recognizer = sr.Recognizer()
         recognizer.dynamic_energy_threshold = True
+        microphone = None
         try:
             microphone = sr.Microphone()
         except Exception:
@@ -59,8 +71,6 @@ class VoiceEngine:
             while not self._stop.is_set():
                 try:
                     audio = recognizer.listen(source, timeout=2, phrase_time_limit=4)
-                    # This starter uses Google's hosted speech recognition.
-                    # Microphone audio is sent to that service for transcription.
                     heard = recognizer.recognize_google(audio).lower().strip()
                     if "hey jarvis" in heard or "okay jarvis" in heard or "ok jarvis" in heard:
                         self.speak("Yes, how can I help?")
