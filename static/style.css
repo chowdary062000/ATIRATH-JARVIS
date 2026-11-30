@@ -1,0 +1,1278 @@
+/* =========================================================
+   ATIRATH JARVIS AI
+   Main Stylesheet
+   Theme: Futuristic Dark + Premium Gold
+   Responsive: Desktop, Tablet and Mobile
+========================================================= */
+
+/* 01. ROOT VARIABLES */
+
+:root {
+    --bg: #080c14;
+    --sidebar: #0c1220;
+    --panel: #111a29;
+    --panel-secondary: #162236;
+
+    --gold: #e5a020;
+    --gold-light: #ffc85e;
+    --gold-dark: #a96d13;
+
+    --white: #eef3fc;
+    --muted: #8c9ab0;
+
+    --border: #26344a;
+
+    --green: #39d99b;
+    --red: #ff6577;
+    --blue: #60a5fa;
+
+    --radius: 15px;
+
+    --transition: all 0.25s ease;
+}
+
+/* 02. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--white);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 03. MAIN APPLICATION */
+
+.app {
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 04. SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 250px;
+
+    z-index: 20;
+
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 17px;
+
+    transition: var(--transition);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 3px 8px 32px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #ffcf71,
+        #a96d13
+    );
+
+    color: #161006;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 27px;
+    font-weight: 900;
+
+    box-shadow: 0 0 27px #e5a02044;
+}
+
+.brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-sub {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-top: 5px;
+}
+
+.nav-heading {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #66748a;
+
+    margin: 17px 10px 9px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+
+    background: transparent;
+    border: 0;
+
+    color: #aab8cc;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    text-align: left;
+    font-size: 12px;
+
+    margin: 2px 0;
+
+    transition: var(--transition);
+}
+
+.nav:hover,
+.nav.active {
+    background: #1b2a40;
+    color: var(--gold-light);
+}
+
+.nav-icon {
+    width: 19px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+
+    padding: 16px 10px;
+
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-bottom small {
+    display: block;
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 10px;
+}
+
+/* 05. STATUS INDICATORS */
+
+.green-dot,
+.red-dot,
+.yellow-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    margin-right: 7px;
+}
+
+.green-dot {
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+}
+
+.red-dot {
+    background: var(--red);
+}
+
+.yellow-dot {
+    background: var(--gold);
+}
+
+/* 06. MAIN CONTENT */
+
+main {
+    margin-left: 250px;
+
+    padding: 27px 34px 40px;
+
+    width: calc(100% - 250px);
+
+    max-width: 1800px;
+}
+
+/* 07. HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    color: var(--gold);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 8px 0 5px;
+}
+
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.connection {
+    font-size: 10px;
+    color: var(--green);
+    letter-spacing: 1px;
+}
+
+.icon-btn {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    color: var(--white);
+
+    border-radius: 9px;
+
+    width: 39px;
+    height: 39px;
+}
+
+.icon-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+
+.mobile-toggle {
+    display: none;
+}
+
+/* 08. BUTTONS */
+
+.btn {
+    border: 1px solid var(--border);
+
+    background: #19263a;
+
+    color: var(--white);
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 650;
+
+    transition: var(--transition);
+}
+
+.btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+
+    transform: translateY(-1px);
+}
+
+.btn.primary {
+    background: var(--gold);
+    color: #171006;
+    border-color: var(--gold);
+}
+
+.btn.primary:hover {
+    background: var(--gold-light);
+    color: #171006;
+
+    box-shadow: 0 0 20px #e5a02033;
+}
+
+.btn.danger {
+    color: var(--red);
+}
+
+.btn.success {
+    color: var(--green);
+}
+
+/* 09. HERO SECTION */
+
+.hero {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    min-height: 245px;
+
+    padding: 30px 36px;
+
+    border: 1px solid #34435a;
+
+    border-radius: 18px;
+
+    margin-bottom: 19px;
+
+    background:
+        radial-gradient(
+            ellipse at 82% 50%,
+            #e5a0201d,
+            transparent 43%
+        ),
+        linear-gradient(
+            110deg,
+            #18263c,
+            #101827
+        );
+
+    overflow: hidden;
+}
+
+.hero h2 {
+    font-size: 36px;
+    line-height: 1.16;
+
+    margin: 12px 0;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 9px;
+
+    flex-wrap: wrap;
+
+    margin-top: 20px;
+}
+
+/* 10. JARVIS REACTOR */
+
+.reactor {
+    width: 170px;
+    height: 170px;
+
+    min-width: 170px;
+
+    border: 1px solid #e5a02055;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+
+    box-shadow: 0 0 65px #e5a02018;
+
+    transition: var(--transition);
+}
+
+.reactor::before,
+.reactor::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 14px;
+
+    border-radius: 50%;
+
+    border: 1px solid #e5a02088;
+
+    animation: reactorSpin 12s linear infinite;
+}
+
+.reactor::after {
+    inset: 29px;
+
+    border-style: dashed;
+
+    animation-direction: reverse;
+}
+
+.reactor.listening {
+    box-shadow: 0 0 70px #39d99b44;
+}
+
+.reactor.listening::before {
+    border-color: var(--green);
+}
+
+.core {
+    width: 72px;
+    height: 72px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #ffcf71,
+        #ae7112
+    );
+
+    color: #171006;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 33px;
+    font-weight: 900;
+
+    box-shadow: 0 0 35px #e5a02070;
+
+    z-index: 1;
+}
+
+@keyframes reactorSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 11. STATISTICS */
+
+.stats {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 13px;
+
+    margin-bottom: 19px;
+}
+
+.panel {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 20px;
+
+    min-width: 0;
+}
+
+.stat-label {
+    font-size: 10px;
+    color: var(--muted);
+
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 21px;
+    font-weight: 750;
+
+    margin: 11px 0 6px;
+}
+
+.stat-foot {
+    font-size: 10px;
+    color: var(--green);
+}
+
+/* 12. GRID LAYOUT */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+
+    gap: 16px;
+
+    margin-bottom: 17px;
+}
+
+.section {
+    margin-bottom: 18px;
+
+    scroll-margin-top: 20px;
+}
+
+/* 13. PANEL HEADINGS */
+
+.panel-heading {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 17px;
+}
+
+.panel-heading h3 {
+    font-size: 15px;
+
+    margin: 6px 0 0;
+}
+
+.pill {
+    font-size: 9px;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    color: var(--gold-light);
+
+    background: #e5a02018;
+
+    white-space: nowrap;
+}
+
+/* 14. AI CHAT */
+
+.messages {
+    height: 310px;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 11px;
+
+    padding: 4px 2px 15px;
+}
+
+.message {
+    max-width: 88%;
+
+    border-radius: 11px;
+
+    padding: 12px 14px;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.jarvis {
+    align-self: flex-start;
+
+    background: #1a293e;
+
+    border: 1px solid #30445f;
+}
+
+.message.user {
+    align-self: flex-end;
+
+    background: #493514;
+
+    border: 1px solid #76521b;
+}
+
+.message.error {
+    border-color: #a53a4c;
+}
+
+.message-label {
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    color: var(--gold-light);
+
+    font-weight: 800;
+
+    margin-bottom: 5px;
+}
+
+.chat-form {
+    display: flex;
+
+    gap: 8px;
+
+    border-top: 1px solid var(--border);
+
+    padding-top: 13px;
+}
+
+.chat-form input {
+    flex: 1;
+}
+
+.chat-tools {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 10px;
+
+    flex-wrap: wrap;
+}
+
+.chat-tools button {
+    font-size: 10px;
+}
+
+/* 15. INPUTS */
+
+input,
+textarea,
+select {
+    width: 100%;
+
+    background: #0b1320;
+
+    color: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    padding: 11px;
+
+    font-size: 12px;
+
+    outline: none;
+
+    min-width: 0;
+
+    transition: border-color .2s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--gold);
+
+    box-shadow: 0 0 0 2px #e5a02012;
+}
+
+textarea {
+    resize: vertical;
+
+    min-height: 85px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #66748a;
+}
+
+/* 16. SYSTEM MONITOR */
+
+.metric {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 11px;
+}
+
+.metric:last-child {
+    border-bottom: 0;
+}
+
+.metric span {
+    color: var(--muted);
+}
+
+.metric b {
+    font-size: 11px;
+}
+
+/* 17. QUICK ACTIONS */
+
+.quick {
+    margin-top: 20px;
+}
+
+.quick-title {
+    font-size: 10px;
+
+    color: var(--gold);
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+.quick button {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 6px 0;
+
+    background: #172439;
+
+    border: 1px solid var(--border);
+
+    color: var(--white);
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    transition: var(--transition);
+}
+
+.quick button:hover {
+    border-color: var(--gold);
+
+    color: var(--gold-light);
+
+    transform: translateX(3px);
+}
+
+/* 18. COMPUTER TOOLS */
+
+.tool-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 16px;
+}
+
+.field label {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-bottom: 8px;
+}
+
+.field input,
+.field textarea,
+.field select {
+    margin-bottom: 9px;
+}
+
+.field .btn {
+    margin-top: 2px;
+}
+
+.checkline {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 10px;
+
+    color: var(--muted);
+
+    margin: 9px 0;
+}
+
+.checkline input {
+    width: auto;
+}
+
+/* 19. TOOL OUTPUT */
+
+.output {
+    background: #0b1320;
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 13px;
+
+    color: #bdc9da;
+
+    font-size: 11px;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    min-height: 48px;
+
+    margin-top: 14px;
+
+    max-height: 300px;
+
+    overflow: auto;
+}
+
+.output.good {
+    border-color: #28795d;
+}
+
+.output.bad {
+    border-color: #9c3c4e;
+}
+
+.workspace-path {
+    font-size: 11px;
+
+    color: var(--gold-light);
+
+    overflow-wrap: anywhere;
+}
+
+/* 20. ACTIVITY LOGS */
+
+.event-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    max-height: 240px;
+
+    overflow: auto;
+}
+
+.event {
+    padding: 11px;
+
+    background: #0b1320;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    color: #b5c2d5;
+
+    overflow-wrap: anywhere;
+}
+
+.event-time {
+    color: var(--gold);
+
+    font-size: 9px;
+
+    margin-bottom: 5px;
+}
+
+/* 21. NOTIFICATIONS */
+
+.notification {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 50;
+
+    background: #19283d;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    padding: 13px 18px;
+
+    font-size: 11px;
+
+    max-width: 330px;
+
+    display: none;
+
+    box-shadow: 0 10px 35px #0007;
+}
+
+.notification.show {
+    display: block;
+
+    animation: notificationIn .25s ease;
+}
+
+@keyframes notificationIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 22. SECURITY MODAL */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 60;
+
+    background: #000b;
+
+    display: none;
+
+    place-items: center;
+
+    padding: 20px;
+}
+
+.modal.show {
+    display: grid;
+}
+
+.modal-box {
+    width: 100%;
+
+    max-width: 410px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    box-shadow: 0 20px 70px #0009;
+}
+
+.modal-box h3 {
+    margin: 15px 0 8px;
+}
+
+.modal-box p {
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    color: var(--muted);
+}
+
+.modal-box input {
+    margin: 10px 0 14px;
+}
+
+.modal-actions {
+    display: flex;
+
+    gap: 9px;
+}
+
+.modal-actions .btn {
+    flex: 1;
+}
+
+/* 23. FOOTER */
+
+footer {
+    text-align: center;
+
+    padding: 26px;
+
+    color: #62718a;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* 24. UTILITY CLASSES */
+
+.hidden {
+    display: none !important;
+}
+
+.text-gold {
+    color: var(--gold);
+}
+
+.text-green {
+    color: var(--green);
+}
+
+.text-red {
+    color: var(--red);
+}
+
+.text-muted {
+    color: var(--muted);
+}
+
+.w-full {
+    width: 100%;
+}
+
+/* 25. SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b1320;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #33445c;
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-dark);
+}
+
+/* 26. TABLET RESPONSIVENESS */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    main {
+        margin-left: 220px;
+
+        width: calc(100% - 220px);
+
+        padding: 22px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* 27. MOBILE RESPONSIVENESS */
+
+@media (max-width: 760px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+
+        width: 260px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    main {
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 16px;
+    }
+
+    .mobile-toggle {
+        display: inline-block;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .top-actions {
+        gap: 6px;
+    }
+
+    .connection {
+        font-size: 9px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .hero {
+        padding: 23px;
+
+        min-height: 220px;
+    }
+
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    .reactor {
+        width: 105px;
+        height: 105px;
+
+        min-width: 105px;
+    }
+
+    .core {
+        width: 47px;
+        height: 47px;
+
+        font-size: 22px;
+    }
+
+    .reactor::before {
+        inset: 8px;
+    }
+
+    .reactor::after {
+        inset: 17px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tool-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .messages {
+        height: 280px;
+    }
+
+}
+
+/* 28. SMALL MOBILE DEVICES */
+
+@media (max-width: 430px) {
+
+    .hero {
+        display: block;
+    }
+
+    .reactor {
+        display: none;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-value {
+        font-size: 17px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .hero-actions .btn {
+        padding: 9px 11px;
+
+        font-size: 10px;
+    }
+
+}
+
+/* 29. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}

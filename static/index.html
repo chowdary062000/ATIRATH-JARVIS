@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATIRATH JARVIS</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="orb">A</div><div><b>ATIRATH</b><Large>JARVIS AI</Large></div></div>
+    <div class="side-label">COMMAND</div>
+    <button class="nav active">◈ Overview</button>
+    <button class="nav" id="voiceNav">◉ Voice engine</button>
+    <button class="nav" id="statusNav">▤ System status</button>
+    <div class="side-bottom"><span class="dot"></span> LOCAL SYSTEM</div>
+  </aside>
+  <main>
+    <header><div><div class="eyebrow">PERSONAL AI • BUSINESS INTELLIGENCE</div><h1>Good evening.</h1><p>Your command center is ready.</p></div><div class="header-status"><span class="dot"></span> <span id="connection">CONNECTING</span></div></header>
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow gold">ATIRATH JARVIS / CORE 01</div><h2>How can I help<br>you today?</h2><p>Ask a question, give an instruction, or activate voice mode.</p>
+        <div class="hero-actions"><button class="primary" id="startVoice">Start wake listener</button><button class="secondary" id="stopVoice">Stop listening</button></div>
+      </div><div class="reactor"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core">J</div></div>
+    </section>
+    <section class="grid">
+      <div class="panel chat-panel"><div class="panel-head"><div><span class="eyebrow">INTERACTION</span><h3>JARVIS conversation</h3></div><span class="pill">AI LINK</span></div>
+        <div id="messages" class="messages"><div class="message jarvis"><b>JARVIS</b><p>Systems initialized. I am ready to assist. Type “help” to see the starter commands.</p></div></div>
+        <form id="chatForm"><input id="prompt" autocomplete="off" placeholder="Message ATIRATH JARVIS..." required><button class="send" type="submit">➤</button></form>
+      </div>
+      <div class="panel"><div class="panel-head"><div><span class="eyebrow">SYSTEM MONITOR</span><h3>Live status</h3></div></div>
+        <div class="metric"><span>AI API</span><b id="aiStatus">Checking</b></div><div class="metric"><span>Wake listener</span><b id="wakeStatus">Stopped</b></div><div class="metric"><span>Platform</span><b id="platform">—</b></div>
+        <div class="quick"><div class="eyebrow">QUICK ACTIONS</div><button data-action="open_notepad">Open Notepad <span>↗</span></button><button data-action="open_calculator">Open Calculator <span>↗</span></button><button data-action="open_explorer">Open File Explorer <span>↗</span></button></div>
+      </div>
+    </section>
+    <section class="panel computer-panel" id="computerTools"><div class="panel-head"><div><span class="eyebrow">PHASE 2 / COMPUTER INTELLIGENCE</span><h3>Windows computer tools</h3></div><span class="pill">CONTROLLED ACCESS</span></div>
+<div class="tool-grid">
+<div><label>Launch approved application</label><select id="appName"><option>Notepad</option><option>Calculator</option><option>File Explorer</option><option>Paint</option><option>Task Manager</option><option>VS Code</option></select><button id="launchApp" class="secondary tool-button">Launch application</button></div>
+<div><label>Open website</label><input id="websiteUrl" placeholder="https://example.com"><button id="openWebsite" class="secondary tool-button">Open in browser</button></div>
+<div><label>Search workspace filenames</label><input id="fileQuery" placeholder="e.g. invoice"><button id="searchFiles" class="secondary tool-button">Search files</button></div>
+<div><label>Read workspace file (relative path)</label><input id="filePath" placeholder="Notes/example.txt"><button id="readFile" class="secondary tool-button">Read file</button></div>
+</div><div id="computerOutput" class="tool-output">File tools are restricted to your configured JARVIS workspace.</div>
+<div class="note-maker"><label>Create a new note (existing files are never overwritten)</label><input id="noteName" placeholder="meeting-notes.txt"><textarea id="noteContent" placeholder="Write note content..."></textarea><button id="createNote" class="secondary tool-button">Create note</button></div>
+<div class="note-maker"><label>Type text into the currently active Windows window</label><textarea id="typeContent" placeholder="Review this text and focus the destination app first."></textarea><label class="confirm-line"><input type="checkbox" id="typeConfirm"> I confirm the text and destination window are correct.</label><button id="typeText" class="secondary tool-button">Type approved text</button></div></section>
+<section class="panel activity"><div class="panel-head"><div><span class="eyebrow">RECENT EVENTS</span><h3>Activity log</h3></div><button class="text-btn" id="refresh">Refresh</button></div><div id="events" class="events">No recent events.</div></section>
+    <footer>ATIRATH JARVIS AI <span>PHASE 1 • FOUNDATION BUILD</span></footer>
+  </main>
+</div>
+<div id="tokenModal" class="modal"><div class="modal-card"><div class="orb">A</div><h2>Secure access</h2><p>Enter your JARVIS access token from the local .env file. Leave blank only for local loopback mode.</p><input id="tokenInput" type="password" placeholder="JARVIS access token"><button id="saveToken" class="primary">Connect</button></div></div>
+<script src="/static/app.js"></script>
+</body></html>
