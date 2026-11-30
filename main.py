@@ -1,5 +1,4 @@
 import os
-import config
 import secrets
 import config
 from pathlib import Path
